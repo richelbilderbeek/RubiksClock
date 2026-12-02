@@ -1,5 +1,5 @@
 # Check links on the 18th day of the month.
-# 18th as the first letter of this repo is the 18th letter in the alphabet.
+# 18th as the first letter of the game name (RubiksClock) is the 18th letter in the alphabet.
 on:
   push:
   pull_request:
