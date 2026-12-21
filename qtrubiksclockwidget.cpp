@@ -190,3 +190,10 @@ void ribi::ruco::QtRubiksClockWidget::Scramble(std::mt19937& rng)
   m_clock.Scramble(rng);
   update();
 }
+
+void ribi::ruco::QtRubiksClockWidget::SetClock(const Clock& clock)
+{
+  m_clock = clock;
+  update();
+  emit clock_changed();
+}

@@ -55,13 +55,12 @@ void ribi::ruco::QtRubiksClockMenuDialog::on_button_about_clicked()
     "https://github.com/richelbilderbeek/RubiksClock</a><br>"
     "Licensed under the GPL-3.0"
   );
-  box->setDetailedText(QString::fromStdString(
-    [](){
-      std::string s;
-      for (const auto& line: GetVersionHistory()) s += line + "\n";
-      return s;
-    }()
-  ));
+  QString history;
+  for (const auto& line: GetVersionHistory())
+  {
+    history += QString::fromStdString(line) + "\n";
+  }
+  box->setDetailedText(history);
   box->open();
 }
 

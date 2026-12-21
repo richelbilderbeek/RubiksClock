@@ -48,6 +48,9 @@ public:
   ///Do random moves
   void Scramble(std::mt19937& rng);
 
+  ///Show another clock
+  void SetClock(const Clock& clock);
+
 signals:
   ///Emitted when the clock is changed by the user
   void clock_changed();
