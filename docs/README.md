@@ -5,7 +5,7 @@ and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games
 
 ![Rubik's Clock](rubiksclock.png)
 
-- [Play Rubik's Clock in your browser](play.md)
+- [Play Rubik's Clock in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/rubiks-clock)
 - [Download the Windows version](https://richelbilderbeek.github.io/RubiksClock/rubiksclock_windows.zip):
   unzip it and run `rubiksclock.exe`
 
