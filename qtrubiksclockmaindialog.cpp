@@ -19,15 +19,14 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 //---------------------------------------------------------------------------
 #include "qtrubiksclockmaindialog.h"
 
+#include <memory>
 #include <random>
-
-#include <QRandomGenerator>
 
 #include "ui_qtrubiksclockmaindialog.h"
 
 ribi::ruco::QtRubiksClockMainDialog::QtRubiksClockMainDialog(QWidget *parent) :
   QtHideAndShowDialog(parent),
-  ui(new Ui::QtRubiksClockMainDialog)
+  ui(std::make_unique<Ui::QtRubiksClockMainDialog>())
 {
   ui->setupUi(this);
   QObject::connect(
@@ -39,10 +38,7 @@ ribi::ruco::QtRubiksClockMainDialog::QtRubiksClockMainDialog(QWidget *parent) :
   on_button_scramble_clicked();
 }
 
-ribi::ruco::QtRubiksClockMainDialog::~QtRubiksClockMainDialog() noexcept
-{
-  delete ui;
-}
+ribi::ruco::QtRubiksClockMainDialog::~QtRubiksClockMainDialog() noexcept = default;
 
 void ribi::ruco::QtRubiksClockMainDialog::on_button_flip_clicked()
 {
@@ -52,7 +48,7 @@ void ribi::ruco::QtRubiksClockMainDialog::on_button_flip_clicked()
 
 void ribi::ruco::QtRubiksClockMainDialog::on_button_scramble_clicked()
 {
-  std::mt19937 rng(QRandomGenerator::global()->generate());
+  std::mt19937 rng(std::random_device{}());
   ui->clock->Scramble(rng);
   UpdateStatus();
 }

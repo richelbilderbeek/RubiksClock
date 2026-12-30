@@ -47,19 +47,25 @@ int ribi::ruco::Clock::GetTime(const bool front, const int x, const int y) const
 
 std::string ribi::ruco::GetVersion() noexcept
 {
-  return "3.0";
+  return "3.1";
 }
 
 std::vector<std::string> ribi::ruco::GetVersionHistory() noexcept
 {
-  return {
+  std::vector<std::string> history;
+  for (const char * const line: {
     "2007-12-19: Version 1.0: initial Windows-only version using C++ Builder",
     "2011-09-08: Version 2.0: initial port to Qt using Qt Creator, but not complete yet",
     "2011-09-15: Version 2.1: created web application version, RubiksClock has all functionality",
     "2012-12-23: Version 2.2: created desktop version",
     "2014-01-23: Version 2.3: console version gives a demo",
-    "2026-11-11: Version 3.0: use Qt 6, play in the browser using WebAssembly"
-  };
+    "2026-11-11: Version 3.0: use Qt 6, play in the browser using WebAssembly",
+    "2026-12-30: Version 3.1: Debian package"
+  })
+  {
+    history.push_back(line);
+  }
+  return history;
 }
 
 bool ribi::ruco::Clock::IsPegPressed(const bool front, const int x, const int y) const noexcept
@@ -140,13 +146,10 @@ void ribi::ruco::Clock::Turn(
 
 void ribi::ruco::Clock::TurnWheel(const Side side, const int n_steps) noexcept
 {
-  switch (side)
-  {
-    case Side::topLeft    : TurnWheelTopLeft(n_steps);     break;
-    case Side::topRight   : TurnWheelTopRight(n_steps);    break;
-    case Side::bottomLeft : TurnWheelBottomLeft(n_steps);  break;
-    case Side::bottomRight: TurnWheelBottomRight(n_steps); break;
-  }
+  if (side == Side::topLeft) TurnWheelTopLeft(n_steps);
+  else if (side == Side::topRight) TurnWheelTopRight(n_steps);
+  else if (side == Side::bottomLeft) TurnWheelBottomLeft(n_steps);
+  else TurnWheelBottomRight(n_steps);
 }
 
 void ribi::ruco::Clock::TurnWheelTopLeft(const int n_steps) noexcept

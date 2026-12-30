@@ -19,6 +19,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 //---------------------------------------------------------------------------
 #include "qtrubiksclockmenudialog.h"
 
+#include <memory>
+
 #include <QMessageBox>
 
 #include "qtrubiksclockmaindialog.h"
@@ -27,7 +29,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 ribi::ruco::QtRubiksClockMenuDialog::QtRubiksClockMenuDialog(QWidget *parent) :
     QtHideAndShowDialog(parent),
-    ui(new Ui::QtRubiksClockMenuDialog)
+    ui(std::make_unique<Ui::QtRubiksClockMenuDialog>())
 {
   ui->setupUi(this);
 #ifdef Q_OS_WASM
@@ -36,14 +38,11 @@ ribi::ruco::QtRubiksClockMenuDialog::QtRubiksClockMenuDialog(QWidget *parent) :
 #endif
 }
 
-ribi::ruco::QtRubiksClockMenuDialog::~QtRubiksClockMenuDialog() noexcept
-{
-  delete ui;
-}
+ribi::ruco::QtRubiksClockMenuDialog::~QtRubiksClockMenuDialog() noexcept = default;
 
 void ribi::ruco::QtRubiksClockMenuDialog::on_button_about_clicked()
 {
-  QMessageBox * const box{new QMessageBox(this)};
+  QMessageBox * const box{std::make_unique<QMessageBox>(this).release()};
   box->setAttribute(Qt::WA_DeleteOnClose);
   box->setWindowTitle("About Rubik's Clock");
   box->setTextFormat(Qt::RichText);
@@ -71,7 +70,7 @@ void ribi::ruco::QtRubiksClockMenuDialog::on_button_quit_clicked()
 
 void ribi::ruco::QtRubiksClockMenuDialog::on_button_start_clicked()
 {
-  QtRubiksClockMainDialog * const d{new QtRubiksClockMainDialog(this)};
+  QtRubiksClockMainDialog * const d{std::make_unique<QtRubiksClockMainDialog>(this).release()};
   d->setAttribute(Qt::WA_DeleteOnClose);
   ShowChild(d);
 }

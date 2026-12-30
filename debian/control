@@ -1,0 +1,19 @@
+Source: rubiks-clock
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/RubiksClock/
+Vcs-Git: https://github.com/richelbilderbeek/RubiksClock.git
+Vcs-Browser: https://github.com/richelbilderbeek/RubiksClock
+Rules-Requires-Root: no
+
+Package: rubiks-clock
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: simulation of the Rubik's Clock puzzle
+ The clock has nine dials on each side. Turning a wheel turns its
+ corner dial and, depending on which pegs are pushed in, other dials.
+ The goal is to make all eighteen dials point up.

@@ -20,6 +20,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 #ifndef QTRUBIKSCLOCKMAINDIALOG_H
 #define QTRUBIKSCLOCKMAINDIALOG_H
 
+#include <memory>
+
 #include "qthideandshowdialog.h"
 
 namespace Ui {
@@ -46,7 +48,7 @@ private slots:
   void UpdateStatus();
 
 private:
-  Ui::QtRubiksClockMainDialog *ui;
+  const std::unique_ptr<Ui::QtRubiksClockMainDialog> ui;
 };
 
 } //~namespace ruco

@@ -1,13 +1,16 @@
 # Rubik's Clock
 
 Rubik's Clock is a simulation of the Rubik's Clock puzzle,
-and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games)
+and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games).
 
-![Rubik's Clock](rubiksclock.png)
+![Rubik's Clock, version 3.1](screenshots/RubiksClock_3_1.png)
 
-- [Play Rubik's Clock in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/rubiks-clock)
-- [Download the Windows version](https://richelbilderbeek.github.io/RubiksClock/rubiksclock_windows.zip):
-  unzip it and run `rubiksclock.exe`
+- [Play it in your browser](play.md)
+  or at [itch.io](https://richelbilderbeek.itch.io/rubiks-clock)
+- [Download the Windows version](https://richelbilderbeek.github.io/RubiksClock/rubiksclock_windows.zip): unzip it and run `rubiksclock.exe`
+- [Download the Debian package](https://richelbilderbeek.github.io/RubiksClock/rubiksclock.deb), for Debian 13 and Ubuntu 24.04 or newer:
+  see [how to install it](#install-on-debian-and-ubuntu)
+- [Build the game](build.md)
 
 ## How to play
 
@@ -27,4 +30,14 @@ A peg that is pushed in at one side sticks out at the other side.
 
 Press Escape to go back to the menu.
 
-![The Rubik's Clock menu](rubiksclock_menu.png)
+## Install on Debian and Ubuntu
+
+Download and install the package:
+
+```bash
+wget https://richelbilderbeek.github.io/RubiksClock/rubiksclock.deb
+sudo apt install ./rubiksclock.deb
+```
+
+Then start Rubik's Clock from the menu, or run `rubiksclock`.
+To remove it again, run `sudo apt remove rubiks-clock`.

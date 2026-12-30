@@ -16,6 +16,8 @@ on:
       - '*.pro'
       - '*.qrc'
       - '*.ui'
+      - '*.svg'
+      - 'debian/**'
       - 'docs/**'
       - zensical.toml
 
@@ -46,6 +48,10 @@ jobs:
           name: rubiksclock_windows
           path: rubiksclock_windows
       - run: zip -r docs/rubiksclock_windows.zip rubiksclock_windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: rubiksclock_debian
+          path: docs
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x

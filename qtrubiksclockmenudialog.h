@@ -20,6 +20,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 #ifndef QTRUBIKSCLOCKMENUDIALOG_H
 #define QTRUBIKSCLOCKMENUDIALOG_H
 
+#include <memory>
+
 #include "qthideandshowdialog.h"
 
 namespace Ui {
@@ -40,7 +42,7 @@ public:
   ~QtRubiksClockMenuDialog() noexcept;
 
 private:
-  Ui::QtRubiksClockMenuDialog *ui;
+  const std::unique_ptr<Ui::QtRubiksClockMenuDialog> ui;
 
 private slots:
   void on_button_about_clicked();

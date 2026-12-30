@@ -51,3 +51,14 @@ qtlogo.svg
 /docs/game/
 /site/
 itch_build
+/docs/rubiksclock.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/rubiks-clock/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+*.gcda
+*.gcno
+/rubiksclock_test

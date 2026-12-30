@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rubik's Clock
+GenericName=Rubik's Clock puzzle
+Comment=Make all dials point up
+Exec=/usr/games/rubiksclock
+Icon=rubiks-clock
+Terminal=false
+Categories=Game;LogicGame;
+Keywords=puzzle;Rubik;clock;dials;

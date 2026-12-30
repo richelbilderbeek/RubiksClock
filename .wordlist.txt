@@ -12,3 +12,14 @@ VCL
 io
 Devlog
 devlog
+GPL
+GoatCounter
+README
+Debian
+Ubuntu
+richelbilderbeek
+github
+https
+Rubik
+Rubik's
+unzip
